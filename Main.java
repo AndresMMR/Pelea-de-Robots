@@ -44,7 +44,7 @@ public class Main {
             System.out.print("Que robot usas: ");
             Integer robot = sc.nextInt();
 
-            if (robot > arena.size()){
+            if (robot >= arena.size()){
                 System.out.print("Ese robot no existe, intentalo de nuevo: ");
                 robot = sc.nextInt();
             }
@@ -104,7 +104,7 @@ public class Main {
             
             Robot r = chatarra.get(i);
 
-            System.out.println(r.nombre);
+            System.out.println((i + 1) + " ." + r.nombre);
         } 
             
         sc.close();
