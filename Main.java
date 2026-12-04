@@ -6,9 +6,10 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         
-        ArrayList<Robot> RobotsNuevos = new ArrayList<>();
+        ArrayList<Robot> arena = new ArrayList<>();
+        ArrayList<Robot> chatarra = new ArrayList<>();
         
-        System.out.print("Cuantos Robots desea crear?: ");
+        System.out.print("Cuantos Robots Van a luchar?: ");
         Integer robots = sc.nextInt();
         sc.nextLine();
         
@@ -26,24 +27,86 @@ public class Main {
             
             Robot r = new Robot(nombre1, energia1, ataque);
 
-            RobotsNuevos.add(r);
-
+            arena.add(r);
         }
 
-        System.out.print("ROBOTS CREADOS");
-        System.out.println();
+        Integer turnos = 1;
 
-        for (int i = 0; i <= RobotsNuevos.size(); i++){
+        while (arena.size() > 1) {
             
-            Robot R = RobotsNuevos.get(i);
+            System.out.println("==TURNO " + turnos + " ==");
 
-            System.out.println("Posicion: " + i);
-            System.out.println("Nombre: " + R.nombre);
-            System.out.println("Energia: " + R.energia);
-            System.out.println("Ataque: " + R.ataque);
-            System.out.println();
+            for (int i = 0; i < arena.size(); i++){
+                System.out.print(i + ". ");
+                arena.get(i).estado();
+            }
+
+            System.out.print("Que robot usas: ");
+            Integer robot = sc.nextInt();
+
+            if (robot > arena.size()){
+                System.out.print("Ese robot no existe, intentalo de nuevo: ");
+                robot = sc.nextInt();
+            }
+
+            Robot robot2 = arena.get(robot);
+
+            System.out.println("1. Atacar");
+            System.out.println("2. Reparar");
+            System.out.print("Elige que hacer: ");
+            Integer decide = sc.nextInt();
+
+            if(decide > 2){
+                System.out.print("Número incorrecto, intente de nuevo: ");
+                decide = sc.nextInt();
+            }
+
+            if (decide == 1){
+
+                System.out.print("A Quien Atacas?: ");
+                Integer objetivo = sc.nextInt();
+
+                if (objetivo == robot){
+                    System.out.println("El robot no se puede atacar a el mismo");
+                    System.out.print("Elige otro robot: ");
+                    objetivo = sc.nextInt();
+                }
+                
+                Robot enemigo = arena.get(objetivo);
+
+                robot2.atacar(enemigo);
+
+                if (enemigo.energia <= 0){
+
+                    System.out.println(enemigo.nombre + " ha sido eliminado");
+                    chatarra.add(enemigo);
+                    arena.remove(enemigo);
+                }
+                turnos++;
+            }
+
+            if (decide == 2){
+                System.out.println();
+                arena.get(robot).reparar();
+                turnos++;
+            }
+
         }
-        
+
+        if (arena.size() == 1){
+            System.out.println("El Ganador es " + arena.get(0).nombre);
+        }
+
+        System.out.println();
+        System.out.println("===CHATARRA===");
+
+        for (int i = 0; i < chatarra.size(); i++){
+            
+            Robot r = chatarra.get(i);
+
+            System.out.println(r.nombre);
+        } 
+            
         sc.close();
     }
 }
